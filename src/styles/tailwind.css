@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Colors */
+    --color-background: #FEFCF8; /* warm off-white */
+    --color-foreground: #2C1810; /* deep brown */
+    --color-border: #E8DDD4; /* warm neutral */
+    --color-input: #F5F2ED; /* subtle cream */
+    --color-ring: #8B4513; /* warm coffee brown */
+    
+    /* Card Colors */
+    --color-card: #F5F2ED; /* subtle cream */
+    --color-card-foreground: #2C1810; /* deep brown */
+    
+    /* Popover Colors */
+    --color-popover: #FEFCF8; /* warm off-white */
+    --color-popover-foreground: #2C1810; /* deep brown */
+    
+    /* Muted Colors */
+    --color-muted: #F5F2ED; /* subtle cream */
+    --color-muted-foreground: #6B4E3D; /* medium brown */
+    
+    /* Primary Colors */
+    --color-primary: #8B4513; /* warm coffee brown */
+    --color-primary-foreground: #FEFCF8; /* warm off-white */
+    
+    /* Secondary Colors */
+    --color-secondary: #D2B48C; /* soft tan */
+    --color-secondary-foreground: #2C1810; /* deep brown */
+    
+    /* Accent Colors */
+    --color-accent: #CD853F; /* rich golden brown */
+    --color-accent-foreground: #2C1810; /* deep brown */
+    
+    /* State Colors */
+    --color-destructive: #B22222; /* deep red */
+    --color-destructive-foreground: #FEFCF8; /* warm off-white */
+    
+    --color-success: #228B22; /* forest green */
+    --color-success-foreground: #FEFCF8; /* warm off-white */
+    
+    --color-warning: #DAA520; /* golden amber */
+    --color-warning-foreground: #2C1810; /* deep brown */
+    
+    --color-error: #B22222; /* deep red */
+    --color-error-foreground: #FEFCF8; /* warm off-white */
+    
+    /* Surface */
+    --color-surface: #F5F2ED; /* subtle cream */
+    
+    /* Text Colors */
+    --color-text-primary: #2C1810; /* deep brown */
+    --color-text-secondary: #6B4E3D; /* medium brown */
+    
+    /* Border Radius */
+    --radius: 8px;
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Typography Classes */
+  .font-heading {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-caption {
+    font-family: 'Source Sans Pro', sans-serif;
+  }
+  
+  .font-data {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  /* Animation Utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
